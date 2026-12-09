@@ -933,3 +933,41 @@ html[data-theme] .card.good h3::before{background:var(--cta-1)}
 html[data-theme] .card.good p{color:var(--ok-ink)}
 html[data-theme] .chip.good{background:var(--tint);color:var(--brand-ink);border-color:var(--row-on-line)}
 html[data-theme] .streak-line.ok{color:var(--brand-ink)}
+
+/* ---- v9h: caution surfaces, day rows, chips and the last fixed inks follow the theme ---- */
+:root{
+  --bad-bg:linear-gradient(160deg,#fff8f7,#fdeceb);--bad-line:rgba(180,70,63,.20);--bad-ink:#8f352f;--bad-chip:rgba(180,70,63,.08);
+  --warn-bg:linear-gradient(160deg,#fffaf0,#fdf1da);--warn-line:rgba(201,154,65,.35);--warn-ink:#7a5716;
+  --day-bg:linear-gradient(150deg,#f7fcff,#eef7fe);--day-line:rgba(15,60,96,.06);
+}
+[data-theme="rose"]{
+  --bad-bg:linear-gradient(160deg,#fff7f8,#fbe9ec);--bad-line:rgba(180,70,63,.18);--bad-ink:#8f352f;--bad-chip:rgba(180,70,63,.07);
+  --warn-bg:linear-gradient(160deg,#fffaf3,#fbeeda);--warn-line:rgba(201,154,65,.32);--warn-ink:#7a5716;
+  --day-bg:linear-gradient(150deg,#fffbfc,#fdf1f4);--day-line:rgba(122,60,80,.08);
+}
+[data-theme="night"]{
+  --bad-bg:linear-gradient(160deg,#2b1a20,#241419);--bad-line:rgba(255,143,143,.24);--bad-ink:#ffb6b6;--bad-chip:rgba(255,143,143,.10);
+  --warn-bg:linear-gradient(160deg,#2a2418,#221c12);--warn-line:rgba(240,180,106,.26);--warn-ink:#f2c185;
+  --day-bg:linear-gradient(150deg,#182741,#131e33);--day-line:rgba(255,255,255,.08);
+}
+html[data-theme] .card.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+html[data-theme] .card.bad h3::before{background:var(--bad)}
+html[data-theme] .card.bad p{color:var(--bad-ink)}
+html[data-theme] .chip.bad{background:var(--bad-chip);color:var(--bad-ink);border-color:var(--bad-line)}
+html[data-theme] .card.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+html[data-theme] .card.warn h3::before{background:var(--warn)}
+html[data-theme] .card.warn p{color:var(--warn-ink)}
+html[data-theme] .alert{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink)}
+html[data-theme] .okline{background:var(--ok-1);border-color:var(--row-on-line);color:var(--ok-ink)}
+html[data-theme] .day-row{background:var(--day-bg);border-color:var(--day-line)}
+html[data-theme] .day-meal{background:var(--tint);color:var(--brand-ink);box-shadow:none}
+html[data-theme] .chip:not(.good):not(.bad){background:var(--tint);color:var(--brand-ink);border-color:var(--line)}
+html[data-theme] .sechead h2{color:var(--ink)}
+html[data-theme] .days:not(.warnp){color:var(--brand-ink);background:var(--tint)}
+html[data-theme] .vcard svg{stroke:var(--brand-ink)}
+html[data-theme] .ring-wrap .num{color:var(--ink)}
+html[data-theme] .note-card{background:var(--row-on);border-color:var(--row-on-line)}
+html[data-theme] .note-av{background:var(--ok-1);color:var(--brand-ink);border-color:var(--row-on-line)}
+html[data-theme] .cta.ghost{background:var(--tint);color:var(--brand-ink);border-color:var(--row-on-line)}
+html[data-theme="night"] .client{background:linear-gradient(170deg,#16233b,#111b2d);border-color:rgba(255,255,255,.08)}
+html[data-theme="night"] .av{background:linear-gradient(150deg,#1d3556,#152a45);color:#a8d4f7;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
