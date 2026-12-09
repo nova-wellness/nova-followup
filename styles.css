@@ -916,3 +916,8 @@ html[data-theme="night"] .tick.on{color:#fff;background:linear-gradient(160deg,v
 html[data-theme] .pctbar{background:var(--track)}
 html[data-theme] .pctbar span{background:linear-gradient(90deg,var(--cta-1),var(--cta-2))}
 .pastpct.good{color:var(--brand-ink);background:var(--tint)}
+
+/* ---- v9f: the panel toggles and picker chips take the theme too ---- */
+.sw.on{background:linear-gradient(150deg,var(--cta-1),var(--cta-2))}
+.pick.on{background:linear-gradient(150deg,var(--cta-1),var(--cta-2));color:var(--cta-ink);border-color:transparent}
+.pastnum{background:var(--tint)}
