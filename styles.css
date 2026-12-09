@@ -423,7 +423,8 @@ ul.list.num li::before{content:counter(li);width:18px;height:18px;border-radius:
 .streak-streak span{font-size:10.5px;color:#a06a67}
 .streak-line{margin:10px 0 0;font-size:13px;line-height:1.7;color:#8a5f5c}
 .streak-line.ok{color:#1a6f50}
-.streak-btn{margin-top:10px;padding:14px;font-size:15px;background:linear-gradient(160deg,#ef5a4f,#c93a32 90%);box-shadow:0 10px 22px -14px rgba(201,58,50,.95),inset 0 1px 0 rgba(255,255,255,.28)}
+.streak-btn{margin-top:10px;padding:14px;font-size:15px;color:#fff;background:linear-gradient(160deg,#2fa87b,#1a7355 90%);box-shadow:0 10px 22px -14px rgba(26,115,85,.95),inset 0 1px 0 rgba(255,255,255,.3)}
+.streak-btn:active{background:linear-gradient(160deg,#2a9a70,#166247 90%)}
 .streak-done{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding:12px;border-radius:15px;
   background:rgba(31,138,99,.09);color:#1a6f50;font-size:13.5px;font-weight:700}
 .milestones{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(221,69,60,.2)}
@@ -440,3 +441,4 @@ ul.list.num li::before{content:counter(li);width:18px;height:18px;border-radius:
 }
 .streak.dropping{animation:pulse .6s ease}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(221,69,60,.35)}100%{box-shadow:0 0 0 14px rgba(221,69,60,0)}}
+.ms{opacity:.8;color:#9a8381}
