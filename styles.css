@@ -906,3 +906,13 @@ ul.list.num li::before{width:20px;height:20px;font-size:11.5px;top:4px;letter-sp
   box-shadow:0 6px 14px -8px rgba(13,50,80,.5)}
 .tile-go,.row-go,.plan-chip{color:var(--brand-ink);background:var(--tint)}
 .streak-done{background:var(--tint);color:var(--brand-ink)}
+
+/* ---- v9e: the last fixed greens and the blue tick lines follow the theme ---- */
+:root{--tick-line:rgba(29,111,168,.35);--track:rgba(15,60,96,.09)}
+[data-theme="rose"]{--tick-line:rgba(194,84,122,.38);--track:rgba(194,84,122,.13)}
+[data-theme="night"]{--tick-line:rgba(111,182,242,.45);--track:rgba(255,255,255,.10)}
+html[data-theme] .tick{border-color:var(--tick-line)}
+html[data-theme="night"] .tick.on{color:#fff;background:linear-gradient(160deg,var(--cta-1),var(--cta-2));border-color:var(--cta-2)}
+html[data-theme] .pctbar{background:var(--track)}
+html[data-theme] .pctbar span{background:linear-gradient(90deg,var(--cta-1),var(--cta-2))}
+.pastpct.good{color:var(--brand-ink);background:var(--tint)}
