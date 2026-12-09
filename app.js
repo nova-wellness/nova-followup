@@ -12,7 +12,7 @@
   var ADMIN_DAYS = 7;
 
   var S = {
-    view: 'landing', err: '', busy: false, code: '', plan: null, session: null,
+    view: 'landing', err: '', busy: false, code: '', plan: null, session: null, installHidden: false,
     sec: '', sys: '', admin: null, rows: null, open: null, msg: '',
     streak: null, streaks: null, drop: false,
     day: null, hist: null, theme: 'blue', tab: 0, viewDay: null, prompt: null
@@ -38,6 +38,9 @@
         n.nodeValue = n.nodeValue.replace(/[\u0660-\u0669]/g, function (d) {
           return String(d.charCodeAt(0) - 0x0660);
         });
+      }
+      if (n.nodeValue.indexOf('%') >= 0) {
+        n.nodeValue = n.nodeValue.replace(/(\d+(?:\.\d+)?)\s*%/g, '\u2066$1%\u2069');
       }
     }
   }
@@ -456,15 +459,19 @@
 
   function installCard() {
     if (S.installed) return '';
+    if (S.installHidden) {
+      return '<p class="install-quiet">لو حبيتي تحطي التطبيق على شاشتك، من قائمة المتصفح.</p>';
+    }
     if (S.iosHint) {
       return '<div class="card installcard"><h3>ثبتي التطبيق على شاشتك</h3>' +
         '<p class="muted">في سفاري: دوسي على زر المشاركة (المربع اللي فيه سهم لفوق)، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة». هيفتح بعد كده من غير متصفح.</p>' +
         '<button class="link-btn" data-act="dismissinstall">تمام، فهمت</button></div>';
     }
     if (!S.installEvent) return '';
-    return '<button class="cta install" data-act="install">' +
+    return '<div class="installcard"><button class="cta install" data-act="install">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      'ثبتي التطبيق على موبايلك</button>';
+      'ثبتي التطبيق على موبايلك</button>' +
+      '<button class="link-btn quiet" data-act="dismissinstall">مش دلوقتي</button></div>';
   }
 
   function dotsRow() {
@@ -497,8 +504,7 @@
           (p.joined_at ? '<span class="pill">بدأنا ' + esc(fmt(p.joined_at)) + '</span>' : '') + '</div>' +
       '</div>' +
       dayCard() +
-      streakCard() +
-      installCard();
+      streakCard();
 
     if (S.err) out += '<div class="alert">' + esc(S.err) + '</div>';
     if (tip) {
@@ -537,6 +543,7 @@
 
     out += '<a class="cta wa" href="' + wa('أهلاً د. أمنية، أنا ' + (p.name || '') + ' من تطبيق نوفا') + '">' + ICONS.wa + 'كلّمي د. أمنية على واتساب</a>' +
       dotsRow() +
+      installCard() +
       '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p></div>';
     return out;
   }
@@ -549,8 +556,8 @@
     if (!p) return out + '<div class="daycard">' + weightCard() + '</div></div>';
     out += '<div class="planhero"><span class="eyebrow">خطتك</span><h1>' + esc(p.headline || p.label) + '</h1>' +
       '<p>' + esc(p.intro) + '</p>' +
-      '<div class="hero-meta"><span class="pill gold">' + esc(p.label) + '</span>' +
-      (d.weight ? '<span class="pill">وزنك ' + esc(String(d.weight)) + ' كجم</span>' : '') +
+      '<div class="hero-meta">' +
+      (d.weight ? '<span class="pill gold">وزنك ' + esc(String(d.weight)) + ' كجم</span>' : '') +
       '<span class="pill">بروتين ~' + esc(String(p.protein)) + ' جم في اليوم</span></div></div>';
     if (p.suits) out += '<div class="card"><h3>مناسبة لمين</h3><p>' + esc(p.suits) + '</p></div>';
     if ((p.weeks || []).length) {
@@ -940,6 +947,7 @@
   }
 
   function initPWA() {
+    try { S.installHidden = localStorage.getItem('nova.install.hide.v1') === '1'; } catch (e) {}
     S.installed = isStandalone();
     var ua = (navigator.userAgent || '');
     var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1200,7 +1208,11 @@
       if (act === 'viewday') { S.viewDay = Number(val); S.view = 'day'; S.err = ''; render(); return; }
       if (act === 'tab') { goTab(Number(val)); return; }
       if (act === 'install') { doInstall(); return; }
-      if (act === 'dismissinstall') { S.iosHint = false; render(); return; }
+      if (act === 'dismissinstall') {
+        S.iosHint = false; S.installHidden = true;
+        try { localStorage.setItem('nova.install.hide.v1', '1'); } catch (e) {}
+        render(); return;
+      }
       if (act === 'sys') { S.sys = val; S.view = 'system'; S.err = ''; render(); return; }
 
       /* admin */
