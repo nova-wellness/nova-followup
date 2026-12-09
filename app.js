@@ -272,7 +272,7 @@
       gap = diff > 1;
     }
     var line = '';
-    if (st.today_done) line = '<p class="streak-line ok">تمام، النهاردة محسوبة. نتقابل بكرة 🤍</p>';
+    if (st.today_done) line = '<p class="streak-line ok">تمام، النهاردة محسوبة. نتقابل بكرة.</p>';
     else if (gap) line = '<p class="streak-line">البداية من النهاردة، ومفيش حاجة ضاعت. الفراولة اللي كسبتيها لسه معاكي.</p>';
     else if (st.streak > 0) line = '<p class="streak-line">كمّلي النهاردة وسلسلتك تكبر.</p>';
     else line = '<p class="streak-line">أول فراولة بتتبني من النهاردة.</p>';
