@@ -772,7 +772,7 @@
           '<span class="client-adh">' + heatStrip(streakFor(c.id)) + '<em>' + esc(adherenceLine(streakFor(c.id))) + '</em></span></span>' +
         '<span class="days' + (d <= 5 ? ' warnp' : '') + '">' + (d > 0 ? d + ' يوم' : 'خلص') + '</span></button>';
     }
-    out += '<p class="foot">كود الدخول بيسمح بعمل حساب بس. بيانات كل عميلة محمية على حسابها، ولوحة الإدارة محتاجة باسوردك.</p></div>';
+    out += '<p class="foot">كود الدخول بيسمح بعمل حساب بس. بيانات كل عميلة محمية على حسابها، ولوحة الإدارة محتاجة كودك انتي.</p></div>';
     return out;
   }
 
