@@ -13,7 +13,8 @@
 
   var S = {
     view: 'landing', err: '', busy: false, code: '', plan: null, session: null,
-    sec: '', sys: '', admin: null, rows: null, open: null, msg: ''
+    sec: '', sys: '', admin: null, rows: null, open: null, msg: '',
+    streak: null, streaks: null, drop: false
   };
 
   /* ---------- helpers ---------- */
@@ -135,6 +136,7 @@
     diets: '<svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M6 12a6 6 0 0 0 12 0"/><path d="M9 7c0-1.2 1-1.6 1-2.6M13 7c0-1.2 1-1.6 1-2.6"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>',
     back: '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 6l6 6-6 6"/></svg>',
+    berry: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.4c-4.3-2.5-7.2-6.2-7.2-9.6 0-2.8 2.7-4.7 7.2-4.7s7.2 1.9 7.2 4.7c0 3.4-2.9 7.1-7.2 9.6z" fill="#dd453c"/><path d="M12 7.1C10.7 5.3 8.9 4.6 7.4 4.9c1 .9 1.7 2 1.9 2.7M12 7.1c1.3-1.8 3.1-2.5 4.6-2.2-1 .9-1.7 2-1.9 2.7" fill="none" stroke="#2f8f4e" stroke-width="1.5" stroke-linecap="round"/><g fill="#ffeccd"><circle cx="10" cy="11.2" r=".75"/><circle cx="14" cy="11.6" r=".75"/><circle cx="12" cy="14" r=".75"/><circle cx="9.4" cy="15.6" r=".65"/><circle cx="14.6" cy="15.2" r=".65"/></g></svg>',
     wa: '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;stroke:none"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.1.3.6 1.1 1.3 1.7.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.8-1c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg>'
   };
 
@@ -251,6 +253,45 @@
       '<div style="text-align:center"><div class="num">' + left + '</div><div class="unit">يوم</div></div></div>';
   }
 
+  function berryIcon(cls) {
+    return '<span class="berry' + (cls ? ' ' + cls : '') + '">' + ICONS.berry + '</span>';
+  }
+
+  function streakCard() {
+    var st = S.streak || { streak: 0, total: 0, today_done: false, last_day: null };
+    var marks = [7, 30, 60, 100];
+    var shelf = '';
+    for (var i = 0; i < marks.length; i++) {
+      var hit = st.streak >= marks[i];
+      shelf += '<span class="ms' + (hit ? ' hit' : '') + '">' + berryIcon('xs') + '<b>' + marks[i] + '</b></span>';
+    }
+    var gap = false;
+    if (st.last_day && !st.today_done) {
+      var ld = new Date(st.last_day + 'T00:00:00');
+      var diff = Math.round((new Date().setHours(0,0,0,0) - ld.getTime()) / 86400000);
+      gap = diff > 1;
+    }
+    var line = '';
+    if (st.today_done) line = '<p class="streak-line ok">تمام، النهاردة محسوبة. نتقابل بكرة 🤍</p>';
+    else if (gap) line = '<p class="streak-line">البداية من النهاردة، ومفيش حاجة ضاعت. الفراولة اللي كسبتيها لسه معاكي.</p>';
+    else if (st.streak > 0) line = '<p class="streak-line">كمّلي النهاردة وسلسلتك تكبر.</p>';
+    else line = '<p class="streak-line">أول فراولة بتتبني من النهاردة.</p>';
+
+    return '<div class="streak' + (S.drop ? ' dropping' : '') + '">' +
+      (S.drop ? '<span class="berry-drop">' + ICONS.berry + '</span>' : '') +
+      '<div class="streak-head">' +
+        '<div class="streak-count">' + berryIcon('lg') + '<span class="streak-num">' + (st.total || 0) + '</span>' +
+          '<span class="streak-lbl">فراولة</span></div>' +
+        '<div class="streak-streak"><b>' + (st.streak || 0) + '</b><span>يوم ورا بعض</span></div>' +
+      '</div>' +
+      line +
+      (st.today_done
+        ? '<div class="streak-done">' + berryIcon('xs') + '<span>اتسجلت النهاردة</span></div>'
+        : '<button class="cta streak-btn" data-act="checkin">التزمت النهاردة</button>') +
+      '<div class="milestones">' + shelf + '</div>' +
+    '</div>';
+  }
+
   function viewHome() {
     var p = S.plan || {};
     var left = daysLeft(p.expires_at);
@@ -270,7 +311,8 @@
         '<p style="max-width:60%">لحد ' + esc(fmt(p.expires_at)) + '</p>' +
         '<div class="hero-meta"><span class="pill gold">باقي ' + (left > 0 ? left + ' يوم' : 'خلص') + '</span>' +
           (p.joined_at ? '<span class="pill">بدأنا ' + esc(fmt(p.joined_at)) + '</span>' : '') + '</div>' +
-      '</div>';
+      '</div>' +
+      streakCard();
 
     if (tip) {
       out += '<div class="tip"><span class="tip-label">نصيحة النهاردة</span><p>' + esc(tip) + '</p></div>';
@@ -439,11 +481,25 @@
       var d = daysLeft(c.expires_at);
       out += '<button class="client" data-act="aopen" data-val="' + esc(c.id) + '">' +
         '<span class="av">' + esc(initial(c.name)) + '</span>' +
-        '<span class="client-t"><b>' + esc(c.name) + '</b><span>دخلت ' + esc(fmt(c.joined_at)) + '</span></span>' +
+        '<span class="client-t"><b>' + esc(c.name) + '</b><span>' + adminSub(c) + '</span></span>' +
         '<span class="days' + (d <= 5 ? ' warnp' : '') + '">' + (d > 0 ? d + ' يوم' : 'خلص') + '</span></button>';
     }
     out += '<p class="foot">كود الدخول بيسمح بعمل حساب بس. بيانات كل عميلة محمية على حسابها، ولوحة الإدارة محتاجة باسوردك.</p></div>';
     return out;
+  }
+
+  function adminSub(c) {
+    var st = streakFor(c.id);
+    if (!st) return 'دخلت ' + esc(fmt(c.joined_at));
+    var parts = [];
+    if (st.streak) parts.push(st.streak + ' يوم ورا بعض');
+    if (st.total) parts.push(st.total + ' فراولة');
+    if (st.last_day) {
+      if (st.quiet_days === 0) parts.push('سجلت النهاردة');
+      else if (st.quiet_days === 1) parts.push('آخر تسجيل امبارح');
+      else parts.push('غايبة ' + st.quiet_days + ' أيام');
+    } else parts.push('لسه ما سجلتش');
+    return esc(parts.join(' · '));
   }
 
   function viewAdminClient() {
@@ -460,6 +516,14 @@
         '<p>دخلت ' + esc(fmt(c.joined_at)) + ' · الاشتراك لحد ' + esc(fmt(c.expires_at)) + '</p>' +
         '<div class="hero-meta"><span class="pill gold">' + (d > 0 ? 'باقي ' + d + ' يوم' : 'الاشتراك خلص') + '</span></div>' +
       '</div>';
+
+    var stc = streakFor(c.id);
+    out += '<div class="card"><h3>الالتزام</h3>' +
+      '<div class="streak-head" style="margin:2px 0 8px">' +
+        '<div class="streak-count">' + berryIcon('lg') + '<span class="streak-num">' + ((stc && stc.total) || 0) + '</span><span class="streak-lbl">فراولة</span></div>' +
+        '<div class="streak-streak"><b>' + ((stc && stc.streak) || 0) + '</b><span>يوم ورا بعض</span></div>' +
+      '</div>' +
+      '<p class="muted">' + (stc && stc.last_day ? (stc.quiet_days === 0 ? 'سجلت النهاردة.' : (stc.quiet_days === 1 ? 'آخر تسجيل امبارح.' : 'غايبة ' + stc.quiet_days + ' أيام — دي اللي محتاجة رسالة منك.')) : 'لسه ما سجلتش ولا يوم.') + '</p></div>';
 
     out += '<div class="card"><h3>الأقسام</h3>';
     var keys = [['sport', 'الرياضة والتخسيس'], ['gain', 'زيادة الوزن'], ['tips', 'نصائح'], ['diets', 'الأنظمة الغذائية']];
@@ -529,11 +593,17 @@
   function setBusy(on) { S.busy = on; render(); }
 
   /* ---------- actions ---------- */
+  function loadStreak() {
+    return api('/rest/v1/rpc/nova_streak_state', { method: 'POST', body: {}, token: S.session.token })
+      .then(function (st) { S.streak = st; })
+      .catch(function () { S.streak = null; });
+  }
+
   function loadPlan() {
     return myPlan(S.session.token).then(function (p) {
       S.plan = p;
-      S.view = (p && p.expired) ? 'expired' : 'home';
-      render();
+      if (p && p.expired) { S.view = 'expired'; render(); return; }
+      return loadStreak().then(function () { S.view = 'home'; render(); });
     });
   }
 
@@ -600,7 +670,18 @@
   }
 
   function refreshRows() {
-    return allRows(S.admin.token).then(function (rows) { S.rows = rows; });
+    return allRows(S.admin.token).then(function (rows) {
+      S.rows = rows;
+      return api('/rest/v1/rpc/nova_admin_streaks', { method: 'POST', body: {}, token: S.admin.token })
+        .then(function (st) { S.streaks = st || []; })
+        .catch(function () { S.streaks = null; });
+    });
+  }
+
+  function streakFor(id) {
+    var list = S.streaks || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
   }
 
   function patchClient(body) {
@@ -625,6 +706,23 @@
       if (act === 'login') { doLogin(); return; }
       if (act === 'logout') {
         clearClient(); S.session = null; S.plan = null; go('landing'); return;
+      }
+      if (act === 'checkin') {
+        var btn = t;
+        btn.disabled = true;
+        api('/rest/v1/rpc/nova_checkin', { method: 'POST', body: {}, token: S.session.token })
+          .then(function (st) {
+            var gained = (st.total || 0) - ((S.streak && S.streak.total) || 0);
+            S.streak = st;
+            if (gained > 0) {
+              S.drop = true;
+              render();
+              setTimeout(function () { S.drop = false; render(); }, 1500);
+              if (gained > 1) toast('+' + gained + ' فراولة');
+            } else { render(); }
+          })
+          .catch(function (e) { btn.disabled = false; toast(arabicError(e.message)); });
+        return;
       }
       if (act === 'sec') { S.sec = val; S.view = 'section'; S.err = ''; render(); return; }
       if (act === 'sys') { S.sys = val; S.view = 'system'; S.err = ''; render(); return; }
@@ -722,6 +820,7 @@
     bind();
     if (window.__NOVA_DEMO__) {
       S.plan = window.__NOVA_DEMO__;
+      S.streak = window.__NOVA_STREAK__ || { streak: 5, total: 9, today_done: false, last_day: '2026-12-08' };
       var st = String(window.__NOVA_START__ || '');
       if (st.indexOf('system:') === 0) { S.sys = st.slice(7); S.view = 'system'; }
       else if (st.indexOf('section:') === 0) { S.sec = st.slice(8); S.view = 'section'; }
@@ -755,8 +854,8 @@
       render();
       myPlan(client.token).then(function (p) {
         S.plan = p;
-        S.view = (p && p.expired) ? 'expired' : 'home';
-        render();
+        if (p && p.expired) { S.view = 'expired'; render(); return; }
+        loadStreak().then(function () { S.view = 'home'; render(); });
       }).catch(function () {
         clearClient(); S.session = null; S.view = 'landing'; render();
       });
