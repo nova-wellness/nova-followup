@@ -1,0 +1,29 @@
+name: build icons
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'icon.svg'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rasterize icons
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          rsvg-convert -w 192 -h 192 icon.svg -o icon-192.png
+          rsvg-convert -w 512 -h 512 icon.svg -o icon-512.png
+          rsvg-convert -w 512 -h 512 icon.svg -o icon-maskable-512.png
+          rsvg-convert -w 180 -h 180 icon.svg -o apple-touch-icon.png
+          ls -l icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png
+      - name: Commit icons
+        run: |
+          git config user.name 'nova icons'
+          git config user.email 'icons@users.noreply.github.com'
+          git add icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png
+          git commit -m 'Add PNG app icons'
+          git push
