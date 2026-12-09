@@ -689,3 +689,177 @@ html,body{overflow-x:hidden;max-width:100%}
 .installcard .cta.install{margin:0}
 .installcard .link-btn.quiet{color:var(--ink-3);font-size:12.5px}
 .install-quiet{margin:16px 4px 0;font-size:12px;color:var(--ink-3);text-align:center}
+
+/* ================= DESIGN PASS v9 — rhythm, scale, detail ================= */
+/* Geometry and typography only: colours stay owned by the three theme blocks. */
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:22px;--s6:30px;
+  --lh-body:1.8;
+  --sh-soft:0 1px 2px rgba(13,50,80,.04),0 16px 32px -26px rgba(13,50,80,.5);
+}
+html{font-kerning:normal}
+body{font-size:16px;line-height:var(--lh-body);letter-spacing:-.002em}
+.app{padding-inline:18px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.page{padding-bottom:2px}
+p,li,.meal-q,.mix p,.wkday,.prow,.card p{text-wrap:pretty}
+.num,.pctnum b,.streak-num,.pastpct,.days,.heat{font-variant-numeric:tabular-nums}
+
+/* ---- top bar ---- */
+.bar{margin:0 2px 20px;gap:9px;align-items:center}
+.bar-name{font-size:15.5px;font-weight:800;letter-spacing:-.012em}
+.bar-sub{font-size:9.5px;letter-spacing:.26em;font-weight:700;margin-top:3px;opacity:.85}
+.mono{width:42px;height:42px;flex-basis:42px;font-size:20px}
+.icon-btn,.theme-btn{font-size:12px;font-weight:700;padding:9px 13px;min-height:36px}
+.back{font-size:12.5px;font-weight:700;padding:9px 15px;margin-bottom:16px}
+
+/* ---- hero ---- */
+.hero{padding:24px 20px 26px;border-radius:28px}
+.hero::after{width:230px;height:230px;bottom:-176px;left:-78px;opacity:.7}
+.brandline{margin-bottom:16px;gap:10px}
+.wordmark b{font-size:11px;letter-spacing:.32em}
+.wordmark span{font-size:12px;margin-top:2px}
+.hero h1{font-size:26px;line-height:1.5;margin:0 0 10px;letter-spacing:-.01em}
+.hero p{font-size:14px;line-height:1.8}
+.hero-meta{margin-top:18px;gap:7px}
+.pill{padding:7px 13px;font-size:12px;font-weight:600;gap:5px}
+.hero.compact{padding:22px 20px 24px}
+
+/* ---- day card ---- */
+.daycard{margin-top:16px;padding:18px 16px 16px;border-radius:24px}
+.day-head{position:relative;display:block;padding-top:0;min-height:34px}
+.day-no{display:block;font-size:16px;line-height:1.5;white-space:nowrap}
+.day-no .eyebrow{display:block;width:auto;margin:0 0 7px;font-size:10.5px;font-weight:700;
+  letter-spacing:.02em;text-transform:none;opacity:.9}
+.day-no b{font-size:17.5px;font-weight:800;letter-spacing:-.012em}
+.daydot{margin:0 6px;opacity:.45;font-size:14px}
+.day-date{position:absolute;top:1px;left:0;right:auto;padding:0;font-size:11.5px;
+  font-weight:600;letter-spacing:.01em;text-align:left;white-space:nowrap;opacity:.9}
+.day-theme{margin:14px 0 14px;font-size:12.5px;line-height:1.5;align-items:center;gap:10px}
+.day-theme>span:first-child{font-weight:600;opacity:.95}
+.plan-chip{font-size:11px;font-weight:700;padding:5px 11px;letter-spacing:.01em}
+.meals{gap:9px}
+.mealrow{padding:13px 14px;border-radius:18px;gap:13px;align-items:center;
+  transition:background .2s ease,border-color .2s ease,transform .12s ease}
+.mealrow:active{transform:scale(.995)}
+.tick{flex:0 0 30px;width:30px;height:30px;margin:0;border-radius:10px}
+.tick svg{width:17px;height:17px}
+.meal-t{gap:3px}
+.meal-t b{font-size:11px;font-weight:700;letter-spacing:.04em}
+.meal-n{font-size:15px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.meal-q{font-size:12.5px;line-height:1.65;margin-top:1px}
+.day-note{margin:14px 2px 0;font-size:12.5px;line-height:1.75;opacity:.95}
+.pctwrap{margin-top:16px;gap:12px;align-items:center}
+.pctbar{height:10px}
+.pctnum b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.pctnum span{font-size:10px;letter-spacing:.01em;margin-top:2px}
+.dayfoot{margin-top:8px;align-items:center}
+.dayfoot .link-btn{font-size:12px;font-weight:700;margin:8px 0 0;opacity:.95}
+.streak-hint{margin:8px 0 0;font-size:12px;line-height:1.6;opacity:.9}
+
+/* ---- streak / strawberries ---- */
+.streak{padding:18px 17px 16px;border-radius:22px;margin-top:16px}
+.streak-head{gap:14px}
+.streak-num{font-size:27px;letter-spacing:-.02em}
+.streak-lbl{font-size:11.5px;font-weight:600;margin-top:3px;display:block}
+.streak-streak{padding:7px 14px;border-radius:16px;min-width:74px}
+.streak-streak b{font-size:17px;line-height:1.25}
+.streak-streak span{font-size:10px;letter-spacing:.01em;display:block;margin-top:2px}
+.streak-line{margin:12px 0 0;font-size:12.5px;line-height:1.7}
+.streak-btn{margin-top:12px;padding:15px;font-size:15px;font-weight:800;border-radius:16px}
+.streak-done{margin-top:12px;padding:13px;border-radius:16px;font-size:13px;font-weight:700}
+.milestones{margin-top:14px;padding-top:13px;gap:4px}
+.ms{font-size:10.5px;letter-spacing:.01em}
+.ms b{font-size:11.5px}
+
+/* ---- past days ---- */
+.pastrow{padding:14px 2px;gap:12px}
+.pastnum{flex:0 0 32px;height:32px;border-radius:11px;font-size:13.5px;font-weight:800}
+.pastt{gap:3px}
+.pastt b{font-size:14px;font-weight:800;letter-spacing:-.008em}
+.pastt span{font-size:11.5px;line-height:1.4}
+.pastpct{font-size:12px;font-weight:800;padding:5px 10px;letter-spacing:.01em}
+
+/* ---- cards & lists ---- */
+.card{padding:20px 18px;border-radius:22px;margin-top:16px}
+.card.tight{padding:16px 17px}
+.card h3{font-size:16px;margin:0 0 10px;gap:9px;letter-spacing:-.01em;line-height:1.5}
+.card h3::before{width:6px;height:6px;flex-basis:6px}
+.card p{font-size:14px;line-height:1.85}
+.card .p + .p{margin-top:12px}
+.muted{font-size:13px;line-height:1.75}
+.h3-sub{margin-top:18px !important}
+ul.list{margin:8px 0 0}
+ul.list li{font-size:14px;line-height:1.8;margin-top:11px;padding-inline-start:20px}
+ul.list li::before{top:11px;width:5px;height:5px}
+ul.list.num li{padding-inline-start:31px}
+ul.list.num li::before{width:20px;height:20px;font-size:11.5px;top:4px;letter-spacing:0}
+.tip{padding:18px 18px 18px 20px;border-radius:22px}
+.tip p{font-size:15px;line-height:1.85}
+.tip-label{font-size:10.5px;letter-spacing:.18em}
+.note-card{gap:13px;align-items:flex-start}
+.note-av{width:36px;height:36px;flex-basis:36px;font-size:13.5px}
+.chips{gap:8px;margin-top:12px}
+.chip{font-size:12px;padding:7px 12px;font-weight:600;line-height:1.5}
+
+/* ---- home tiles & rows ---- */
+.grid2{gap:12px;margin-top:16px}
+.tile{padding:17px 15px 15px;border-radius:22px;min-height:142px;gap:7px}
+.tile-ico{width:38px;height:38px;border-radius:13px;margin-bottom:4px}
+.tile-ico svg{width:20px;height:20px}
+.tile-t{font-size:15px;font-weight:800;letter-spacing:-.012em;line-height:1.4}
+.tile-s{font-size:11.5px;line-height:1.55;font-weight:500;opacity:.95}
+.tile-go{margin-top:auto;font-size:11px;font-weight:700;padding:5px 11px;letter-spacing:.01em}
+.sechead{margin:28px 2px 0;align-items:baseline}
+.sechead h2{font-size:22px;line-height:1.4}
+.sechead span{font-size:9.5px;letter-spacing:.24em;font-weight:700}
+.secintro{margin:6px 2px 0;font-size:12.5px;line-height:1.6}
+.row{padding:15px 16px;border-radius:20px;margin-top:11px;gap:13px}
+.row-t{gap:3px}
+.row-t b{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.row-t span{font-size:11.5px;line-height:1.5}
+.row-go{font-size:11px;font-weight:700;padding:6px 11px}
+
+/* ---- plan page ---- */
+.planhero{padding:22px 20px;border-radius:24px;margin-top:8px}
+.planhero h1{font-size:22px;line-height:1.55;margin:8px 0 10px;letter-spacing:-.012em}
+.planhero p{font-size:13.5px;line-height:1.85;margin:0 0 4px}
+.wkday{padding:12px 0;font-size:13.5px;line-height:1.7;align-items:baseline}
+.mix{padding:12px 0}
+.mix b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:3px}
+.mix p{font-size:12.5px;line-height:1.75}
+.prow{padding:10px 0;font-size:13.5px;line-height:1.7;align-items:baseline;gap:12px}
+.ptable{margin-top:4px}
+
+/* ---- her panel ---- */
+.client{padding:15px;border-radius:20px;margin-top:12px;gap:13px}
+.av{width:44px;height:44px;flex-basis:44px;border-radius:15px;font-size:15.5px}
+.client-t b{font-size:15px;font-weight:800;letter-spacing:-.012em;line-height:1.4}
+.client-t span{font-size:11.5px;line-height:1.5;display:block;margin-top:2px}
+.days{font-size:11px;font-weight:800;padding:6px 11px;letter-spacing:.01em}
+.swrow{padding:13px 0}
+.swrow span{font-size:13.5px;font-weight:600;line-height:1.5}
+.heat{gap:3px;margin:8px 0 4px}
+.heat i{width:9px;height:17px;border-radius:3.5px}
+.heatlegend{font-size:10.5px;gap:12px;margin:6px 0 10px;line-height:1.6}
+.adh-read{font-size:13.5px;font-weight:800;margin:4px 0 6px;letter-spacing:-.01em}
+.client-adh{gap:3px;margin-top:8px}
+.client-adh em{font-size:10.5px;line-height:1.5}
+.pick{font-size:12px;font-weight:700;padding:9px 13px}
+
+/* ---- forms & foot ---- */
+.field{margin-top:16px}
+.field span.lbl{font-size:12.5px;font-weight:700;margin-bottom:8px}
+.input{padding:15px;border-radius:16px;font-size:16px}
+.hint{font-size:11px;line-height:1.6;margin-top:7px}
+.cta{padding:16px 18px;border-radius:18px;font-size:15.5px;font-weight:800;letter-spacing:-.008em}
+.foot{margin:26px 6px 0;font-size:11px;line-height:1.8;letter-spacing:.01em}
+.toast{font-size:13px;padding:12px 18px;font-weight:600}
+
+/* ---- misc ---- */
+.dots{margin:20px 0 2px;gap:8px}
+.swipehint{font-size:10.5px;letter-spacing:.01em;margin:8px 0 0;opacity:.9}
+.install-quiet{margin:18px 4px 0;font-size:11.5px;line-height:1.7}
+@media (min-width:430px){
+  .hero h1{font-size:29px}
+  .tile{min-height:148px}
+}
