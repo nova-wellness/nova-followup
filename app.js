@@ -558,7 +558,7 @@
       '<p>' + esc(p.intro) + '</p>' +
       '<div class="hero-meta">' +
       (d.weight ? '<span class="pill gold">وزنك ' + esc(String(d.weight)) + ' كجم</span>' : '') +
-      '<span class="pill">بروتين <span dir="ltr">~' + esc(String(p.protein)) + '</span> جم في اليوم</span></div></div>';
+      '<span class="pill">بروتين حوالي <span dir="ltr">' + esc(String(p.protein)) + '</span> جم في اليوم</span></div></div>';
     if (p.suits) out += '<div class="card"><h3>مناسبة لمين</h3><p>' + esc(p.suits) + '</p></div>';
     if ((p.weeks || []).length) {
       out += '<div class="card"><h3>خط الأسبوع بأسبوع</h3><ul class="list num">';
