@@ -26,10 +26,25 @@
     });
   }
   function wa(text) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text); }
+
+  /* ---------- digits: one style across the app ---------- */
+  var AR_D = /[\u0660-\u0669]/;
+  function toWestern(root) {
+    if (!root || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      if (AR_D.test(n.nodeValue)) {
+        n.nodeValue = n.nodeValue.replace(/[\u0660-\u0669]/g, function (d) {
+          return String(d.charCodeAt(0) - 0x0660);
+        });
+      }
+    }
+  }
   function fmt(iso) {
     if (!iso) return '';
     try {
-      return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+      return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
     } catch (e) { return String(iso).slice(0, 10); }
   }
   function daysLeft(iso) {
@@ -962,6 +977,7 @@
     else if (v === 'aclient') html = viewAdminClient();
     else html = viewLanding();
     $('app').innerHTML = html;
+    toWestern($('app'));
     if (v !== 'home' || !S.keepScroll) window.scrollTo(0, 0);
   }
 
@@ -986,7 +1002,7 @@
   }
 
   function loadHist() {
-    var uid = (S.session && S.session.user && S.session.user.id) || '';
+    var uid = (S.session && (S.session.uid || (S.session.user && S.session.user.id))) || '';
     if (!uid) { S.hist = []; return Promise.resolve(); }
     return api('/rest/v1/nova_checkins?uid=eq.' + uid + '&select=day,pct,award&order=day.desc', { token: S.session.token })
       .then(function (rows) { S.hist = rows || []; })
@@ -1025,7 +1041,7 @@
   function toggleTick(slot) {
     var st = S.streak || {};
     if (st.today_done) return;
-    var uid = (S.session && S.session.user && S.session.user.id) || '';
+    var uid = (S.session && (S.session.uid || (S.session.user && S.session.user.id))) || '';
     var today = (S.day && S.day.today) || new Date().toISOString().slice(0, 10);
     var on = (st.ticks || []).indexOf(slot) >= 0;
     var req = on
