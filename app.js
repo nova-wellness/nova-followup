@@ -558,7 +558,7 @@
       '<p>' + esc(p.intro) + '</p>' +
       '<div class="hero-meta">' +
       (d.weight ? '<span class="pill gold">وزنك ' + esc(String(d.weight)) + ' كجم</span>' : '') +
-      '<span class="pill">بروتين ~' + esc(String(p.protein)) + ' جم في اليوم</span></div></div>';
+      '<span class="pill">بروتين <span dir="ltr">~' + esc(String(p.protein)) + '</span> جم في اليوم</span></div></div>';
     if (p.suits) out += '<div class="card"><h3>مناسبة لمين</h3><p>' + esc(p.suits) + '</p></div>';
     if ((p.weeks || []).length) {
       out += '<div class="card"><h3>خط الأسبوع بأسبوع</h3><ul class="list num">';
@@ -665,7 +665,7 @@
     var sec = S.sec === 'sport' ? p.sport : S.sec === 'gain' ? p.gain : p.tips;
     if (!sec) return viewHome();
     var out = '<div class="page">' + backBtn('رجوع لخطتي', 'home') +
-      '<div class="sys-hero"><span class="eyebrow">YOUR PLAN</span>' +
+      '<div class="sys-hero"><span class="eyebrow" dir="ltr">YOUR PLAN</span>' +
         '<h1>' + esc(sec.title) + '</h1><p>' + esc(sec.intro) + '</p></div>';
     for (var i = 0; i < (sec.blocks || []).length; i++) {
       var b = sec.blocks[i];
@@ -683,7 +683,7 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === S.sys) sy = list[i];
     if (!sy) return viewHome();
     var out = '<div class="page">' + backBtn('رجوع للأنظمة', 'home') +
-      '<div class="sys-hero"><span class="eyebrow">' + esc(sy.latin) + '</span>' +
+      '<div class="sys-hero"><span class="eyebrow" dir="ltr">' + esc(sy.latin) + '</span>' +
         '<h1>' + esc(sy.name) + '</h1><p>' + esc(sy.tag) + '</p>' +
         (sy.assess ? '<span class="badge-assess">' + ICONS.lock + 'بيتفتح بعد تقييم د. أمنية</span>' : '') +
       '</div>' +
