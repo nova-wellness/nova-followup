@@ -887,3 +887,5 @@ ul.list.num li::before{width:20px;height:20px;font-size:11.5px;top:4px;letter-sp
 .client .heat i{flex:0 0 auto;width:9px;height:15px}
 .client-adh em{display:block;margin-top:1px}
 .card .heat{margin:8px 0 4px}
+.card .heat{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;width:100%}
+.card .heat i{width:auto;height:15px;border-radius:4px}
