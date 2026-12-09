@@ -921,3 +921,15 @@ html[data-theme] .pctbar span{background:linear-gradient(90deg,var(--cta-1),var(
 .sw.on{background:linear-gradient(150deg,var(--cta-1),var(--cta-2))}
 .pick.on{background:linear-gradient(150deg,var(--cta-1),var(--cta-2));color:var(--cta-ink);border-color:transparent}
 .pastnum{background:var(--tint)}
+
+/* ---- v9g: the ticked meal row and the "allowed" surfaces follow the theme ---- */
+:root{--row-on:rgba(43,134,198,.10);--row-on-line:rgba(43,134,198,.32);--ok-1:#ffffff;--ok-ink:#1b6fa8}
+[data-theme="rose"]{--row-on:rgba(208,104,142,.12);--row-on-line:rgba(208,104,142,.34);--ok-1:#fffdfd;--ok-ink:#a23a62}
+[data-theme="night"]{--row-on:rgba(111,182,242,.13);--row-on-line:rgba(111,182,242,.36);--ok-1:#16233b;--ok-ink:#a8d4f7}
+html[data-theme] .mealrow.on{background:var(--row-on);border-color:var(--row-on-line)}
+html[data-theme="night"] .mealrow.on{background:var(--row-on);border-color:var(--row-on-line)}
+html[data-theme] .card.good{background:linear-gradient(160deg,var(--ok-1),var(--row-on));border-color:var(--row-on-line)}
+html[data-theme] .card.good h3::before{background:var(--cta-1)}
+html[data-theme] .card.good p{color:var(--ok-ink)}
+html[data-theme] .chip.good{background:var(--tint);color:var(--brand-ink);border-color:var(--row-on-line)}
+html[data-theme] .streak-line.ok{color:var(--brand-ink)}
