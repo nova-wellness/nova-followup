@@ -877,3 +877,13 @@ ul.list.num li::before{width:20px;height:20px;font-size:11.5px;top:4px;letter-sp
 .sys-hero .hero-meta{margin-top:13px}
 .sys-hero .eyebrow{margin-bottom:6px;opacity:.95}
 .planhero .eyebrow{margin-bottom:6px}
+
+/* ---- design pass v9c: her panel list card ---- */
+.client{align-items:flex-start;flex-wrap:nowrap}
+.client-t{flex:1 1 0;min-width:0;display:block;line-height:1.45}
+.client-t b{margin-bottom:2px}
+.client-adh{display:block;width:auto;margin-top:7px}
+.client .heat{display:flex;flex-wrap:wrap;gap:3px;width:100%;margin:0 0 3px}
+.client .heat i{flex:0 0 auto;width:9px;height:15px}
+.client-adh em{display:block;margin-top:1px}
+.card .heat{margin:8px 0 4px}
