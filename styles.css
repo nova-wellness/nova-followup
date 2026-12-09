@@ -863,3 +863,17 @@ ul.list.num li::before{width:20px;height:20px;font-size:11.5px;top:4px;letter-sp
   .hero h1{font-size:29px}
   .tile{min-height:148px}
 }
+
+/* ---- design pass v9b: arabic eyebrows must not carry latin tracking ---- */
+.eyebrow{letter-spacing:.02em}
+.eyebrow[dir="ltr"]{letter-spacing:.3em}
+.tip-label{letter-spacing:.02em}
+[data-theme="rose"] .sky::before{opacity:.34;background-position:6% 4%,90% 30%,80% 88%}
+.streak-streak{min-width:88px}
+.streak-streak span{white-space:nowrap}
+.sys-hero{padding:22px 20px 24px}
+.sys-hero h1{font-size:26px;line-height:1.45;margin:2px 0 6px}
+.sys-hero p{font-size:13.5px;line-height:1.75}
+.sys-hero .hero-meta{margin-top:13px}
+.sys-hero .eyebrow{margin-bottom:6px;opacity:.95}
+.planhero .eyebrow{margin-bottom:6px}
