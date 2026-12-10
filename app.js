@@ -9,6 +9,7 @@
   var LS_CLIENT = 'nova.client.v1';
   var LS_ADMIN = 'nova.admin.v1';
   var ADMIN_DAYS = 7;
+  var SESSION_DAYS = 90;
 
   var S = {
     view: 'landing', err: '', busy: false, code: '', plan: null, session: null, installHidden: false,
@@ -126,7 +127,9 @@
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
         if (!res.ok) {
           var raw = data && (data.msg || data.message || data.error_description || data.error || data.hint);
-          throw new Error(typeof raw === 'string' ? raw : 'HTTP ' + res.status);
+          var err = new Error(typeof raw === 'string' ? raw : 'HTTP ' + res.status);
+          err.status = res.status;
+          throw err;
         }
         return data;
       });
@@ -154,12 +157,48 @@
         if (!d || !d.access_token) {
           return signIn(email, password);
         }
-        return { token: d.access_token, uid: d.user.id, email: email };
+        return sessionFrom(d, email);
       });
   }
   function signIn(email, password) {
     return api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: password } })
-      .then(function (d) { return { token: d.access_token, uid: d.user.id, email: email }; });
+      .then(function (d) { return sessionFrom(d, email); });
+  }
+  function sessionFrom(d, email) {
+    var exp = d && d.expires_at ? Number(d.expires_at) * 1000 : (Date.now() + ((d && d.expires_in ? Number(d.expires_in) : 3600) * 1000));
+    return {
+      token: d.access_token, refresh: d.refresh_token || '', exp: exp,
+      uid: d.user && d.user.id ? d.user.id : '', email: email, seen: Date.now()
+    };
+  }
+  function needsRefresh(s) { return !s || !s.refresh || !s.exp || (s.exp - Date.now()) < 300000; }
+  function refreshSession(s) {
+    if (!s || !s.refresh) return Promise.reject(new Error('no_refresh'));
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh } })
+      .then(function (d) {
+        var n = sessionFrom(d, s.email);
+        if (!n.uid) n.uid = s.uid;
+        saveClient(n);
+        return n;
+      });
+  }
+  function withFreshSession(s) {
+    if (!needsRefresh(s)) return Promise.resolve(s);
+    return refreshSession(s).catch(function () { return s; });
+  }
+  function planWithRetry(s) {
+    return myPlan(s.token).catch(function (e) {
+      var msg = String((e && e.message) || '').toLowerCase();
+      if (e && (e.status === 401 || msg.indexOf('jwt') >= 0 || msg.indexOf('expired') >= 0)) {
+        return refreshSession(s).then(function (n) { S.session = n; return myPlan(n.token); });
+      }
+      throw e;
+    });
+  }
+  function keepSessionFresh() {
+    var s = readClient();
+    if (!s || !s.refresh || !needsRefresh(s)) return;
+    refreshSession(s).catch(function () {});
   }
   function codeOk(code) { return api('/rest/v1/rpc/nova_code_ok', { method: 'POST', body: { p: code } }); }
   function join(code, name, token) { return api('/rest/v1/rpc/nova_join', { method: 'POST', body: { p: code, nm: name }, token: token }); }
@@ -1461,6 +1500,8 @@
     bindSwipe();
     initPWA();
     bind();
+    setInterval(keepSessionFresh, 15 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) keepSessionFresh(); });
     if (window.__NOVA_DEMO__) {
       S.plan = window.__NOVA_DEMO__;
       S.streak = window.__NOVA_STREAK__ || { streak: 5, total: 9, today_done: false, last_day: '2026-12-08' };
@@ -1492,10 +1533,18 @@
       return;
     }
 
+    if (client && client.token && client.seen && (Date.now() - client.seen) > SESSION_DAYS * 86400000) {
+      clearClient(); client = null;
+    }
     if (client && client.token) {
+      client.seen = Date.now();
+      saveClient(client);
       S.session = client;
       render();
-      myPlan(client.token).then(function (p) {
+      withFreshSession(client).then(function (s) {
+        S.session = s;
+        return planWithRetry(s);
+      }).then(function (p) {
         S.plan = p;
         if (p && p.expired) { S.view = 'expired'; render(); return; }
         Promise.all([loadStreak(), loadDay(), loadHist()]).then(function () { S.view = 'home'; render(); });
