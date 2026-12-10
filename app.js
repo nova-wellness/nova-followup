@@ -1021,7 +1021,14 @@
     else html = viewLanding();
     $('app').innerHTML = html;
     toWestern($('app'));
+    fitBar();
     if (v !== 'home' || !S.keepScroll) window.scrollTo(0, 0);
+  }
+
+  function fitBar() {
+    var n = document.querySelector('.bar-name');
+    var bar = document.querySelector('.bar');
+    if (n && bar && n.scrollWidth > n.clientWidth + 1) bar.classList.add('compact');
   }
 
   function go(view) {
