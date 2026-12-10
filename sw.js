@@ -1,6 +1,6 @@
 /* Nova Wellness — offline-tolerant app shell */
-var CACHE = 'nova-v1';
-var SHELL = ['./', 'index.html', 'styles.css?v=6', 'app.js?v=5', 'manifest.webmanifest',
+var CACHE = 'nova-v3';
+var SHELL = ['./', 'index.html', 'styles.css?v=19', 'app.js?v=13', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
