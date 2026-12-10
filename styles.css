@@ -1089,3 +1089,7 @@ html[data-theme="night"] .av{background:linear-gradient(150deg,#1d3556,#152a45);
   -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.12) 62px,#000 132px);
   mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.12) 62px,#000 132px);
 }
+
+/* v9n — PIN input */
+.pin-input{ text-align:center; font-size:22px; font-weight:700; letter-spacing:.55em; text-indent:.55em; padding-inline:16px; font-variant-numeric:tabular-nums; }
+.pin-input::placeholder{ font-size:15px; font-weight:400; letter-spacing:normal; text-indent:0; }
