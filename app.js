@@ -4,7 +4,6 @@
 
   var SB_URL = 'https://yldcivkctyndbgkdydab.supabase.co';
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlsZGNpdmtjdHluZGJna2R5ZGFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDI0NjEsImV4cCI6MjExMjQxODQ2MX0.OCh6g6u7azmvy4qBo-iTLjde3u6c7WtHIqw0zHT2snk';
-  var ADMIN_EMAIL = 'menomone313@gmail.com';
   var WHATSAPP = '201060713242';
   var MAIL = 'nova-clients.app';
   var LS_CLIENT = 'nova.client.v1';
