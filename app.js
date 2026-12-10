@@ -781,7 +781,7 @@
       '<div class="hero" style="padding:20px 18px 22px">' +
         '<div class="brandline"><span class="ring">ن</span>' +
           '<span class="wordmark"><b>NOVA WELLNESS</b><span>عميلاتك</span></span></div>' +
-        '<h1 style="font-size:26px">' + (rows.length ? rows.length + ' عميلة' : 'عميلاتك') + '</h1>' +
+        '<h1 style="font-size:26px">' + (rows.length ? clientsWord(rows.length) : 'عميلاتك') + '</h1>' +
         '<p>' + (rows.length ? 'دوسي على أي عميلة تفتحي لها اللي انتي عايزاه.' : 'لسه محدش دخل. ابعتيليهم الكود.') + '</p>' +
       '</div>';
 
@@ -823,6 +823,15 @@
     goal_10: 'نزول ١٠ كيلو', goal_20: 'نزول ٢٠ كيلو'
   };
   function planLabel(id) { return id ? (PLAN_LABELS[id] || id) : 'لسه مختارتش خطة'; }
+
+  function clientsWord(n) {
+    n = Number(n) || 0;
+    if (n === 1) return 'عميلة واحدة';
+    if (n === 2) return 'عميلتين';
+    if (n >= 3 && n <= 10) return n + ' عميلات';
+    if (n > 10) return n + ' عميلة';
+    return 'عميلات';
+  }
 
   function heatStrip(st) {
     var days = (st && st.days) || [];
@@ -1233,7 +1242,7 @@
       if (hit) shown++;
     }
     var note = document.getElementById('qcount');
-    if (note) note.textContent = v ? (shown + ' من ' + list.length) : '';
+    if (note) note.textContent = v ? (shown + ' من ' + clientsWord(list.length)) : '';
   }
 
   function doChangePassword() {
