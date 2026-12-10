@@ -469,20 +469,37 @@
     return out;
   }
 
+  function markSVG() {
+    return '<svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">' +
+      '<defs><linearGradient id="instmark" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#eaf6ff"/><stop offset="1" stop-color="#a9d2f4"/></linearGradient></defs>' +
+      '<rect width="64" height="64" rx="16" fill="url(#instmark)"/>' +
+      '<circle cx="32" cy="32" r="21" fill="none" stroke="#d8a94b" stroke-width="1.8" opacity=".9"/>' +
+      '<text x="32" y="43" font-size="30" text-anchor="middle" fill="#123a58" font-family="serif">ن</text></svg>';
+  }
+
   function installCard() {
     if (S.installed) return '';
     if (S.installHidden) {
       return '<p class="install-quiet">لو حبيتي تحطي التطبيق على شاشتك، من قائمة المتصفح.</p>';
     }
+    var head = '<div class="inst-top"><span class="inst-mark">' + markSVG() + '</span>' +
+      '<div class="inst-txt"><h3>خليها على شاشتك</h3>' +
+      '<p class="muted">أيقونة نوفا تفضل قدامك، وتفتح على طول من غير متصفح.</p></div></div>';
     if (S.iosHint) {
-      return '<div class="card installcard"><h3>ثبتي التطبيق على شاشتك</h3>' +
-        '<p class="muted">في سفاري: دوسي على زر المشاركة (المربع اللي فيه سهم لفوق)، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة». هيفتح بعد كده من غير متصفح.</p>' +
-        '<button class="link-btn" data-act="dismissinstall">تمام، فهمت</button></div>';
+      return '<div class="card installcard">' + head +
+        '<ol class="inst-steps">' +
+          '<li><span class="n">١</span><span>دوسي على زر المشاركة في سفاري — المربع اللي فيه سهم لفوق.</span></li>' +
+          '<li><span class="n">٢</span><span>اختاري «إضافة إلى الشاشة الرئيسية».</span></li>' +
+          '<li><span class="n">٣</span><span>دوسي «إضافة»، وهتلاقي أيقونة نوفا على شاشتك.</span></li>' +
+        '</ol>' +
+        '<button class="link-btn quiet" data-act="dismissinstall">تمام، فهمت</button></div>';
     }
     if (!S.installEvent) return '';
-    return '<div class="installcard"><button class="cta install" data-act="install">' +
+    return '<div class="card installcard">' + head +
+      '<button class="cta install" data-act="install">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      'ثبتي التطبيق على موبايلك</button>' +
+      'ثبّتيها على شاشتي</button>' +
       '<button class="link-btn quiet" data-act="dismissinstall">مش دلوقتي</button></div>';
   }
 
