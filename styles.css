@@ -1103,3 +1103,8 @@ html[data-theme="night"] .av{background:linear-gradient(150deg,#1d3556,#152a45);
 .inst-steps li{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.65; }
 .inst-steps .n{ flex:0 0 23px; width:23px; height:23px; border-radius:50%; background:rgba(127,127,127,.16); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px; }
 .installcard .link-btn.quiet{ margin-top:8px; }
+
+/* v9p — install button icon size */
+.installcard .cta.install{ display:flex; align-items:center; justify-content:center; gap:9px; }
+.installcard .cta.install svg{ width:20px; height:20px; flex:0 0 20px; }
+.installcard .inst-mark svg{ display:block; }
