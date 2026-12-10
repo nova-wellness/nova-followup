@@ -975,3 +975,100 @@ html[data-theme="night"] .client{background:linear-gradient(170deg,#16233b,#111b
 html[data-theme="night"] .av{background:linear-gradient(150deg,#1d3556,#152a45);color:#a8d4f7;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 
 /* ---- v9i: in the rose theme "forbidden" is a warm grey card with a heavy red edge, so it never reads like "allowed" ---- */
+
+/* ---- v9j: galaxy theme — deep space, nebula, a quiet ringed planet ---- */
+[data-theme="galaxy"]{
+  --ink:#eef2ff;--ink-2:#c2c9ee;--ink-3:#8d95c2;
+  --line:rgba(160,172,255,.14);--line-2:rgba(160,172,255,.08);
+  --brand:#8fa2ff;--brand-2:#6f82ef;--brand-3:#bcc7ff;
+  --gold:#e7c887;--gold-2:#3d3457;--good:#5fd6a8;--bad:#ff9aa8;--warn:#f3c184;--card:#141a34;
+  --cta-1:#7d6cf2;--cta-2:#483cae;--cta-ink:#ffffff;
+  --tint:rgba(143,162,255,.15);--brand-ink:#c7d1ff;
+  --tick-line:rgba(143,162,255,.48);--track:rgba(255,255,255,.10);
+  --row-on:rgba(143,162,255,.16);--row-on-line:rgba(143,162,255,.42);
+  --ok-1:#151b38;--ok-ink:#c7d1ff;
+  --bad-bg:linear-gradient(160deg,#2c1a29,#251626);--bad-line:rgba(255,154,168,.28);--bad-ink:#ffc3ca;--bad-chip:rgba(255,154,168,.12);
+  --warn-bg:linear-gradient(160deg,#2a2339,#211b2d);--warn-line:rgba(243,193,132,.28);--warn-ink:#f7d3a4;
+  --day-bg:linear-gradient(150deg,#1b2144,#151a36);--day-line:rgba(160,172,255,.15);
+  --sh-1:0 1px 2px rgba(0,0,0,.5),0 12px 26px -16px rgba(0,0,0,.9);
+  --sh-2:0 2px 8px rgba(0,0,0,.55),0 26px 48px -26px rgba(0,0,0,1);
+  --sh-in:inset 0 1px 0 rgba(255,255,255,.07);
+}
+[data-theme="galaxy"] body{
+  background:
+    radial-gradient(1100px 700px at 12% -8%, rgba(125,108,242,.30), rgba(125,108,242,0) 62%),
+    radial-gradient(900px 640px at 96% 4%, rgba(72,120,214,.22), rgba(72,120,214,0) 64%),
+    radial-gradient(1100px 820px at 52% 112%, rgba(168,86,196,.20), rgba(168,86,196,0) 66%),
+    linear-gradient(180deg,#070a18 0%,#0c1027 40%,#090d20 76%,#050713 100%);
+  color:var(--ink);
+}
+[data-theme="galaxy"] .hero{background:linear-gradient(155deg,#1b2150 0%,#161b3e 45%,#0f1330 100%);border-color:rgba(255,255,255,.10);box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.07)}
+[data-theme="galaxy"] .planhero{background:linear-gradient(155deg,#1a2050,#12173a 55%,#0d112b);border-color:rgba(255,255,255,.10)}
+[data-theme="galaxy"] .sys-hero{background:linear-gradient(155deg,#1a1f4a 0%,#141936 50%,#0e1230 100%);border-color:rgba(255,255,255,.10)}
+[data-theme="galaxy"] .sys-hero h1,[data-theme="galaxy"] .hero h1{color:#f2f5ff}
+[data-theme="galaxy"] .sys-hero p,[data-theme="galaxy"] .hero p{color:#c2c9ee}
+[data-theme="galaxy"] .card,[data-theme="galaxy"] .daycard,[data-theme="galaxy"] .tile,[data-theme="galaxy"] .client,[data-theme="galaxy"] .row{border-color:rgba(255,255,255,.08)}
+[data-theme="galaxy"] .daycard{background:linear-gradient(170deg,#182047,#121838 94%)}
+[data-theme="galaxy"] .tile{background:linear-gradient(170deg,#182047,#121735 92%)}
+[data-theme="galaxy"] .mealrow{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+[data-theme="galaxy"] .tick{background:rgba(255,255,255,.06);border-color:rgba(143,162,255,.48);color:#0a0e1e}
+[data-theme="galaxy"] .icon-btn,[data-theme="galaxy"] .back,[data-theme="galaxy"] .theme-btn{background:rgba(255,255,255,.07);color:var(--ink-2);box-shadow:var(--sh-in)}
+[data-theme="galaxy"] .input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:var(--ink)}
+[data-theme="galaxy"] .input::placeholder{color:#7c86b3}
+[data-theme="galaxy"] .streak{background:linear-gradient(170deg,#1a2148,#131838 92%);border-color:rgba(255,255,255,.09)}
+[data-theme="galaxy"] .tip{background:linear-gradient(170deg,#1b2148,#151a38);border-color:rgba(231,200,135,.28)}
+[data-theme="galaxy"] .tip-label{color:var(--gold)}
+[data-theme="galaxy"] .plan-chip{background:rgba(143,162,255,.16);color:#c7d1ff}
+[data-theme="galaxy"] .warncard{background:var(--warn-bg);border-color:var(--warn-line)}
+[data-theme="galaxy"] .pastpct.low{background:rgba(231,200,135,.16);color:#e7c887}
+[data-theme="galaxy"] .pastpct.none{background:rgba(255,255,255,.08);color:var(--ink-3)}
+[data-theme="galaxy"] .dot{background:rgba(255,255,255,.25)}
+[data-theme="galaxy"] .dot.on{background:#8fa2ff}
+[data-theme="galaxy"] .heat i{background:rgba(255,255,255,.12)}
+[data-theme="galaxy"] .berry svg .br-f{fill:#ff6f86}
+[data-theme="galaxy"] .berry svg .br-l{stroke:#6ee0a8}
+[data-theme="galaxy"] .berry svg .br-s{fill:#ffe9c9}
+[data-theme="galaxy"] .berry.lg svg{filter:drop-shadow(0 4px 12px rgba(255,111,134,.45))}
+[data-theme="galaxy"] .bar-name{color:#f3f6ff}
+[data-theme="galaxy"] .bar-sub{color:#9aa3cf}
+[data-theme="galaxy"] .mono{background:linear-gradient(150deg,#232b5c,#151a3c);color:#cdd6ff;border-color:rgba(255,255,255,.16);box-shadow:0 6px 14px -8px rgba(0,0,0,.8),inset 0 0 0 1px rgba(231,200,135,.35)}
+[data-theme="galaxy"] .wordmark b{color:#c7d1ff}
+[data-theme="galaxy"] .wordmark span{color:#b9c1e6}
+[data-theme="galaxy"] .hero .pill{background:rgba(255,255,255,.10);color:#dfe5ff;border-color:rgba(255,255,255,.16)}
+[data-theme="galaxy"] .day-no,[data-theme="galaxy"] .meal-n,[data-theme="galaxy"] .card h3{color:var(--ink)}
+[data-theme="galaxy"] .theme-btn{color:#dfe5ff}
+[data-theme="galaxy"] .eyebrow{color:#9aa3cf}
+[data-theme="galaxy"] .client{background:linear-gradient(170deg,#182047,#121735)}
+[data-theme="galaxy"] .av{background:linear-gradient(150deg,#26305f,#182046);color:#c7d1ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+[data-theme="galaxy"] .glow-a{background:radial-gradient(circle,rgba(140,120,255,.34),transparent 70%);opacity:.9}
+[data-theme="galaxy"] .glow-b{background:radial-gradient(circle,rgba(90,140,230,.30),transparent 70%)}
+[data-theme="galaxy"] .glow-c{background:radial-gradient(circle,rgba(200,110,220,.24),transparent 70%)}
+[data-theme="galaxy"] .grain{opacity:.08}
+[data-theme="galaxy"] .sky::before{
+  content:'';position:absolute;inset:0;opacity:.95;
+  background-image:
+    radial-gradient(1.7px 1.7px at 16% 18%,#ffffff 50%,transparent 51%),
+    radial-gradient(1.1px 1.1px at 62% 9%,#dbe6ff 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 38% 54%,#ffffff 50%,transparent 51%),
+    radial-gradient(1px 1px at 84% 40%,#e7edff 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 27% 78%,#cfdcff 50%,transparent 51%),
+    radial-gradient(1px 1px at 72% 66%,#ffffff 50%,transparent 51%);
+  background-size:150px 150px,96px 96px,210px 210px,124px 124px,180px 180px,110px 110px;
+}
+[data-theme="galaxy"] .sky::after{
+  content:'';position:absolute;top:20px;left:-26px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#9fb4ff 0 42%,#5a6cd0 58%,#2a2f66 78%,transparent 82%);
+  box-shadow:0 0 40px 6px rgba(120,140,255,.28),inset -8px -10px 22px rgba(6,8,22,.75);
+  opacity:.75;
+}
+/* a soft nebula band, drawn with gradients rather than an image */
+[data-theme="galaxy"] .grain{
+  background-image:radial-gradient(60% 40% at 70% 22%,rgba(160,120,255,.10),transparent 70%),
+    radial-gradient(50% 36% at 24% 64%,rgba(90,160,255,.09),transparent 72%);
+}
+.hero-off{background:linear-gradient(155deg,#f3f8fd,#dbe9f5 60%,#c9dcec)}
+[data-theme="rose"] .hero-off{background:linear-gradient(155deg,#fff1f2,#fbdde3 42%,#f6c9d4)}
+[data-theme="night"] .hero-off{background:linear-gradient(155deg,#152a47,#122238 45%,#0e1a2c)}
+[data-theme="galaxy"] .hero-off{background:linear-gradient(155deg,#1c1b3e,#14132e 60%,#0f0f24)}
+.qwrap{margin:16px 2px 2px}
+.qcount{display:block;margin:6px 2px 0;font-size:12px;color:var(--ink-3)}
