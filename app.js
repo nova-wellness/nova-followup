@@ -167,6 +167,12 @@
   function pinSet(pin, token) { return api('/rest/v1/rpc/nova_pin_set', { method: 'POST', body: { p_pin: pin }, token: token }); }
   function adminSetPin(token, id, pin) { return api('/rest/v1/rpc/nova_admin_setpin', { method: 'POST', body: { p_token: token, p_id: id, p_pin: pin } }); }
   function tempPw() { return 'n' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36); }
+  function triesLeft(n) {
+    if (n <= 0) return 'دي آخر محاولة قبل ما نقفل الحساب ربع ساعة.';
+    if (n === 1) return 'فاضل محاولة واحدة قبل القفل.';
+    if (n === 2) return 'فاضل محاولتين قبل القفل.';
+    return 'فاضل ' + n + ' محاولات قبل القفل.';
+  }
   function myPlan(token) { return api('/rest/v1/rpc/nova_my_plan', { method: 'POST', body: {}, token: token }); }
   function adminLogin(code) { return api('/rest/v1/rpc/nova_admin_login', { method: 'POST', body: { p_code: code } }); }
   function allRows(token) { return api('/rest/v1/rpc/nova_admin_rows', { method: 'POST', body: { p_token: token } }); }
@@ -1173,7 +1179,7 @@
       if (!r || !r.ok) {
         S.busy = false;
         if (r && r.locked) S.err = 'قفلنا الدخول ١٥ دقيقة بعد ٥ محاولات غلط. جرّبي بعد شوية أو كلّمي د. أمنية.';
-        else if (r && typeof r.left === 'number') S.err = 'الاسم أو الـ PIN مش صح. فاضل ' + r.left + ' محاولات قبل القفل.';
+        else if (r && typeof r.left === 'number') S.err = 'الاسم أو الـ PIN مش صح. ' + triesLeft(r.left);
         else S.err = 'الاسم أو الـ PIN مش صح.';
         render(); return;
       }
