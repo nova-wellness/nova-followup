@@ -136,8 +136,9 @@
   function arabicError(message) {
     var m = String(message || '').toLowerCase();
     if (m.indexOf('already registered') >= 0 || m.indexOf('user already') >= 0) return 'الاسم ده محجوز. جرّبي اسم تاني.';
-    if (m.indexOf('invalid login') >= 0) return 'الاسم أو الباسورد غلط.';
-    if (m.indexOf('password') >= 0) return 'الباسورد لازم ٦ حروف على الأقل.';
+    if (m.indexOf('invalid login') >= 0) return 'الاسم أو الـ PIN غلط.';
+    if (m.indexOf('bad_pin') >= 0) return 'الـ PIN لازم ٤ أرقام.';
+    if (m.indexOf('password') >= 0) return 'الـ PIN لازم ٤ أرقام.';
     if (m.indexOf('bad_code') >= 0) return 'الكود مش صح. راجعي الكود اللي د. أمنية بعتته.';
     if (m.indexOf('username_taken') >= 0) return 'الاسم ده محجوز. جرّبي اسم تاني.';
     if (m.indexOf('already') >= 0) return 'انت مسجّلة قبل كده. سجّلي دخول من تحت.';
@@ -162,6 +163,10 @@
   }
   function codeOk(code) { return api('/rest/v1/rpc/nova_code_ok', { method: 'POST', body: { p: code } }); }
   function join(code, name, token) { return api('/rest/v1/rpc/nova_join', { method: 'POST', body: { p: code, nm: name }, token: token }); }
+  function pinGate(un, pin) { return api('/rest/v1/rpc/nova_pin_gate', { method: 'POST', body: { p_uname: un, p_pin: pin } }); }
+  function pinSet(pin, token) { return api('/rest/v1/rpc/nova_pin_set', { method: 'POST', body: { p_pin: pin }, token: token }); }
+  function adminSetPin(token, id, pin) { return api('/rest/v1/rpc/nova_admin_setpin', { method: 'POST', body: { p_token: token, p_id: id, p_pin: pin } }); }
+  function tempPw() { return 'n' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36); }
   function myPlan(token) { return api('/rest/v1/rpc/nova_my_plan', { method: 'POST', body: {}, token: token }); }
   function adminLogin(code) { return api('/rest/v1/rpc/nova_admin_login', { method: 'POST', body: { p_code: code } }); }
   function allRows(token) { return api('/rest/v1/rpc/nova_admin_rows', { method: 'POST', body: { p_token: token } }); }
@@ -279,7 +284,7 @@
         '<div class="brandline"><span class="ring">ن</span>' +
           '<span class="wordmark"><b>NOVA WELLNESS</b><span>حسابك الجديد</span></span></div>' +
         '<h1 style="font-size:25px">اعملي حسابك</h1>' +
-        '<p>الاسم اللي هتشوفيه في التطبيق، واسم دخول وباسورد تختاريهم انتي.</p>' +
+        '<p>الاسم اللي هتشوفيه في التطبيق، واسم دخول ورقم سري من ٤ أرقام تختاريهم انتي.</p>' +
       '</div>' +
       '<div class="card">' +
         '<label class="field"><span class="lbl">اسمك</span>' +
@@ -287,9 +292,9 @@
         '<label class="field"><span class="lbl">اسم المستخدم</span>' +
           '<input id="un" class="input" dir="ltr" placeholder="sara" autocomplete="off" value="' + esc(S.un || '') + '">' +
           '<span class="hint">حروف إنجليزي وأرقام، ٣ حروف على الأقل</span></label>' +
-        '<label class="field"><span class="lbl">الباسورد</span>' +
-          '<input id="pw" class="input" type="password" dir="ltr" autocomplete="new-password" value=""></label>' +
-        '<span class="hint">٦ حروف على الأقل. اكتبيه في مكان تعرفيه.</span>' +
+        '<label class="field"><span class="lbl">الـ PIN</span>' +
+          '<input id="pin" class="input pin-input" type="tel" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" dir="ltr" autocomplete="new-password" value=""></label>' +
+        '<span class="hint">٤ أرقام تحفظيها. هي اللي هتدخلي بيها بعد كده.</span>' +
         (S.err ? '<div class="alert">' + esc(S.err) + '</div>' : '') +
         '<button class="cta" data-act="signup"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'بنعمل الحساب…' : 'افتحي متابعتي') + '</button>' +
       '</div>' +
@@ -302,19 +307,19 @@
         '<div class="brandline"><span class="ring">ن</span>' +
           '<span class="wordmark"><b>NOVA WELLNESS</b><span>أهلاً بيكي تاني</span></span></div>' +
         '<h1 style="font-size:25px">دخول</h1>' +
-        '<p>اسم المستخدم والباسورد اللي عملتيهم بنفسك.</p>' +
+        '<p>اسم المستخدم والـ PIN اللي عملتيهم بنفسك.</p>' +
       '</div>' +
       '<div class="card">' +
         '<label class="field"><span class="lbl">اسم المستخدم</span>' +
           '<input id="un" class="input" dir="ltr" autocomplete="username" value="' + esc(S.un || '') + '"></label>' +
-        '<label class="field"><span class="lbl">الباسورد</span>' +
-          '<input id="pw" class="input" type="password" dir="ltr" autocomplete="current-password" value=""></label>' +
+        '<label class="field"><span class="lbl">الـ PIN</span>' +
+          '<input id="pin" class="input pin-input" type="tel" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" dir="ltr" autocomplete="current-password" value=""></label>' +
         (S.err ? '<div class="alert">' + esc(S.err) + '</div>' : '') +
         '<button class="cta" data-act="login"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'بندخل…' : 'دخول') + '</button>' +
       '</div>' +
       '<div class="card tight">' +
-        '<p class="muted">نسيتي الباسورد؟ كلّمي د. أمنية على واتساب وهي هتعملك باسورد مؤقت تدخلي بيه، وبعدها تغيّريه من عندك.</p>' +
-        '<a class="cta sm wa" href="' + wa('أهلاً د. أمنية، نسيت باسورد تطبيق نوفا. اسم المستخدم بتاعي: ' + (S.un || '—')) + '">' + ICONS.wa + 'كلّمي د. أمنية على واتساب</a>' +
+        '<p class="muted">نسيتي الـ PIN؟ كلّمي د. أمنية على واتساب وهي هتعملك PIN مؤقت تدخلي بيه، وبعدها تغيّريه من عندك.</p>' +
+        '<a class="cta sm wa" href="' + wa('أهلاً د. أمنية، نسيت الـ PIN بتاع تطبيق نوفا. اسم المستخدم بتاعي: ' + (S.un || '—')) + '">' + ICONS.wa + 'كلّمي د. أمنية على واتساب</a>' +
       '</div>' +
     '</div>';
   }
@@ -544,9 +549,9 @@
 
     out += '<a class="cta wa" href="' + wa('أهلاً د. أمنية، أنا ' + (p.name || '') + ' من تطبيق نوفا') + '">' + ICONS.wa + 'كلّمي د. أمنية على واتساب</a>' +
       '<div class="card"><h3>حسابك</h3>' +
-      '<p class="muted">باسوردك في إيدك، وتقدري تبعتلي ملخص التزامك على واتساب في أي وقت.</p>' +
+      '<p class="muted">الـ PIN بتاعك في إيدك، وتقدري تبعتلي ملخص التزامك على واتساب في أي وقت.</p>' +
       '<a class="cta sm ghost" href="' + wa(summaryText()) + '">' + ICONS.wa + 'ابعتي ملخص التزامك</a>' +
-      '<button class="cta sm ghost" style="margin-top:8px" data-act="go" data-val="pw">تغيير الباسورد</button></div>' +
+      '<button class="cta sm ghost" style="margin-top:8px" data-act="go" data-val="pw">تغيير الـ PIN</button></div>' +
       dotsRow() +
       installCard() +
       '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p></div>';
@@ -652,22 +657,20 @@
       '<div class="hero" style="padding:20px 18px 22px">' +
         '<div class="brandline"><span class="ring">ن</span>' +
           '<span class="wordmark"><b>NOVA WELLNESS</b><span>حسابك</span></span></div>' +
-        '<h1 style="font-size:25px">باسورد جديد</h1>' +
-        '<p>اكتبي باسوردك الحالي، وبعدها الجديد مرتين.</p>' +
+        '<h1 style="font-size:25px">PIN جديد</h1>' +
+        '<p>اختاري ٤ أرقام جديدة، واكتبيها مرتين.</p>' +
       '</div>' +
       '<div class="card">' +
-        '<label class="field"><span class="lbl">الباسورد الحالي</span>' +
-          '<input id="opw" class="input" type="password" dir="ltr" autocomplete="current-password"></label>' +
-        '<label class="field"><span class="lbl">الباسورد الجديد</span>' +
-          '<input id="npw" class="input" type="password" dir="ltr" autocomplete="new-password">' +
-          '<span class="hint">٦ حروف على الأقل</span></label>' +
-        '<label class="field"><span class="lbl">تأكيد الباسورد الجديد</span>' +
-          '<input id="npw2" class="input" type="password" dir="ltr" autocomplete="new-password"></label>' +
+        '<label class="field"><span class="lbl">الـ PIN الجديد</span>' +
+          '<input id="npin" class="input pin-input" type="tel" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="new-password">' +
+          '<span class="hint">٤ أرقام</span></label>' +
+        '<label class="field"><span class="lbl">تأكيد الـ PIN</span>' +
+          '<input id="npin2" class="input pin-input" type="tel" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="new-password"></label>' +
         (S.msg ? '<div class="okline">' + esc(S.msg) + '</div>' : '') +
         (S.err ? '<div class="alert">' + esc(S.err) + '</div>' : '') +
-        '<button class="cta" data-act="pw"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'بنحفظ…' : 'احفظي الباسورد') + '</button>' +
+        '<button class="cta" data-act="pw"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'بنحفظ…' : 'احفظي الـ PIN') + '</button>' +
       '</div>' +
-      '<p class="foot">الباسورد بيتحفظ مشفّر ومحدش بيشوفه. لو نسيته، د. أمنية تعملك باسورد مؤقت.</p></div>';
+      '<p class="foot">الـ PIN بيتحفظ مشفّر على السيرفر ومحدش بيشوفه. لو نسيته، د. أمنية تعملك PIN مؤقت.</p></div>';
   }
 
   function viewExpired() {
@@ -921,12 +924,12 @@
       '<label class="field"><textarea id="cnote" class="input" rows="3" placeholder="مثال: سارة، ابدأي بمشي ١٠ دقايق بعد الغدا…">' + esc(c.note || '') + '</textarea></label>' +
       '<button class="cta sm" data-act="savenote">حفظ الكلمة</button></div>';
 
-    out += '<div class="card"><h3>باسورد مؤقت</h3>' +
-      '<p class="muted">لو العميلة نسيت باسوردها، حددي باسورد مؤقت وابعتيها لها على واتساب. تقدر تغيّره بعد ما تدخل.</p>' +
-      '<label class="field"><span class="lbl">الباسورد المؤقت</span>' +
-        '<input id="tpw" class="input" dir="ltr" autocomplete="off" placeholder="٦ حروف على الأقل"></label>' +
-      '<button class="cta sm" data-act="setpw">تعيين الباسورد</button>' +
-      '<a class="cta sm ghost" style="margin-top:8px" href="' + wa('أهلاً ' + (c.name || '') + '، د. أمنية بعتالك باسورد مؤقت لتطبيق نوفا.') + '">' + ICONS.wa + 'ابعتيها واتساب</a>' +
+    out += '<div class="card"><h3>PIN مؤقت</h3>' +
+      '<p class="muted">لو العميلة نسيت الـ PIN، حددي ٤ أرقام مؤقتة وابعتيها لها على واتساب. تقدر تغيّرها بعد ما تدخل.</p>' +
+      '<label class="field"><span class="lbl">الـ PIN المؤقت</span>' +
+        '<input id="tpin" class="input pin-input" type="tel" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="off" placeholder="٤ أرقام"></label>' +
+      '<button class="cta sm" data-act="setpw">تعيين الـ PIN</button>' +
+      '<a class="cta sm ghost" style="margin-top:8px" href="' + wa('أهلاً ' + (c.name || '') + '، د. أمنية بعتالك PIN مؤقت لتطبيق نوفا.') + '">' + ICONS.wa + 'ابعتيها واتساب</a>' +
     '</div>';
 
     out += '<div class="card"><h3>الاشتراك</h3>' +
@@ -1141,15 +1144,17 @@
   function doSignup() {
     var nm = ($('nm') && $('nm').value || '').trim();
     var un = ($('un') && $('un').value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
-    var pw = ($('pw') && $('pw').value || '');
+    var pin = ($('pin') && $('pin').value || '').trim();
     S.nm = nm; S.un = un;
     if (!nm) { S.err = 'اكتبي اسمك.'; render(); return; }
     if (un.length < 3) { S.err = 'اسم المستخدم ٣ حروف على الأقل، حروف إنجليزي وأرقام.'; render(); return; }
-    if (pw.length < 6) { S.err = 'الباسورد ٦ حروف على الأقل.'; render(); return; }
+    if (!/^[0-9]{4}$/.test(pin)) { S.err = 'الـ PIN لازم ٤ أرقام بالظبط.'; render(); return; }
     setBusy(true);
-    signUp(un, pw).then(function (s) {
+    signUp(un, tempPw()).then(function (s) {
       S.session = s; saveClient(s);
       return join(S.code, nm, s.token);
+    }).then(function () {
+      return pinSet(pin, S.session.token);
     }).then(function () {
       return loadPlan();
     }).catch(function (e) {
@@ -1159,13 +1164,23 @@
 
   function doLogin() {
     var un = ($('un') && $('un').value || '').trim().toLowerCase();
-    var pw = ($('pw') && $('pw').value || '');
+    var pin = ($('pin') && $('pin').value || '').trim();
     S.un = un;
-    if (!un || !pw) { S.err = 'اكتبي الاسم والباسورد.'; render(); return; }
+    if (!un) { S.err = 'اكتبي اسم المستخدم.'; render(); return; }
+    if (!/^[0-9]{4}$/.test(pin)) { S.err = 'الـ PIN ٤ أرقام.'; render(); return; }
     setBusy(true);
-    signIn(un + '@' + MAIL, pw).then(function (s) {
-      S.session = s; saveClient(s);
-      return loadPlan();
+    pinGate(un, pin).then(function (r) {
+      if (!r || !r.ok) {
+        S.busy = false;
+        if (r && r.locked) S.err = 'قفلنا الدخول ١٥ دقيقة بعد ٥ محاولات غلط. جرّبي بعد شوية أو كلّمي د. أمنية.';
+        else if (r && typeof r.left === 'number') S.err = 'الاسم أو الـ PIN مش صح. فاضل ' + r.left + ' محاولات قبل القفل.';
+        else S.err = 'الاسم أو الـ PIN مش صح.';
+        render(); return;
+      }
+      return signIn(un + '@' + MAIL, r.pw).then(function (s) {
+        S.session = s; saveClient(s);
+        return loadPlan();
+      });
     }).catch(function (e) {
       S.busy = false; S.err = arabicError(e.message); render();
     });
@@ -1245,22 +1260,15 @@
   }
 
   function doChangePassword() {
-    var o = ($('opw') && $('opw').value || '');
-    var n = ($('npw') && $('npw').value || '');
-    var n2 = ($('npw2') && $('npw2').value || '');
+    var n = ($('npin') && $('npin').value || '').trim();
+    var n2 = ($('npin2') && $('npin2').value || '').trim();
     S.err = ''; S.msg = '';
-    if (!o || !n) { S.err = 'اكتبي الباسورد الحالي والجديد.'; render(); return; }
-    if (n.length < 6) { S.err = 'الباسورد الجديد لازم ٦ حروف على الأقل.'; render(); return; }
+    if (!/^[0-9]{4}$/.test(n)) { S.err = 'الـ PIN الجديد لازم ٤ أرقام.'; render(); return; }
     if (n !== n2) { S.err = 'الجديد مش زي التأكيد.'; render(); return; }
-    if (n === o) { S.err = 'الجديد لازم يختلف عن القديم.'; render(); return; }
-    var email = (S.session && S.session.email) || '';
-    if (!email) { S.err = 'الجلسة خلصت. اقفلي وادخلي تاني.'; render(); return; }
+    if (!S.session || !S.session.token) { S.err = 'الجلسة خلصت. اقفلي وادخلي تاني.'; render(); return; }
     setBusy(true);
-    signIn(email, o).then(function (s) {
-      S.session = s; saveClient(s);
-      return api('/auth/v1/user', { method: 'PUT', body: { password: n }, token: s.token });
-    }).then(function () {
-      S.busy = false; S.err = ''; S.msg = 'الباسورد اتغير. استخدمي الجديد من المرة الجاية.';
+    pinSet(n, S.session.token).then(function () {
+      S.busy = false; S.err = ''; S.msg = 'الـ PIN اتغير. استخدميه من المرة الجاية.';
       render();
     }).catch(function (e) {
       S.busy = false; S.err = arabicError(e.message); render();
@@ -1365,11 +1373,11 @@
         return;
       }
       if (act === 'setpw') {
-        var pw = ($('tpw') && $('tpw').value || '');
-        if (pw.length < 6) { S.err = 'الباسورد المؤقت ٦ حروف على الأقل.'; render(); return; }
+        var tpin = ($('tpin') && $('tpin').value || '').trim();
+        if (!/^[0-9]{4}$/.test(tpin)) { S.err = 'الـ PIN المؤقت ٤ أرقام.'; render(); return; }
         S.err = '';
-        setClientPassword(S.admin.token, S.open.id, pw).then(function () {
-          S.msg = 'الباسورد اتغير. ابعتيها للعميلة على واتساب.'; render();
+        adminSetPin(S.admin.token, S.open.id, tpin).then(function () {
+          S.msg = 'الـ PIN اتغير. ابعتيها للعميلة على واتساب.'; render();
         }).catch(function (e) { S.err = arabicError(e.message); render(); });
         return;
       }
