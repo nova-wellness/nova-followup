@@ -1072,3 +1072,10 @@ html[data-theme="night"] .av{background:linear-gradient(150deg,#1d3556,#152a45);
 [data-theme="galaxy"] .hero-off{background:linear-gradient(155deg,#1c1b3e,#14132e 60%,#0f0f24)}
 .qwrap{margin:16px 2px 2px}
 .qcount{display:block;margin:6px 2px 0;font-size:12px;color:var(--ink-3)}
+
+/* ---- v9k: galaxy legibility — cool tint instead of a white blob, planet kept to the edge ---- */
+[data-theme="galaxy"] .hero::before,[data-theme="galaxy"] .planhero::before{background:radial-gradient(circle,rgba(150,170,255,.28),rgba(150,170,255,0) 68%)}
+[data-theme="galaxy"] .sys-hero::after{background:radial-gradient(circle,rgba(150,170,255,.26),rgba(150,170,255,0) 70%)}
+[data-theme="galaxy"] .hero::after{border-color:rgba(231,200,135,.32)}
+[data-theme="galaxy"] .sky::after{top:4px;left:-42px;width:88px;height:88px;opacity:.5}
+@media (max-width:430px){.bar>.theme-btn{padding:7px 9px;font-size:11px;gap:4px}}
