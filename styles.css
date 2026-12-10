@@ -1079,3 +1079,7 @@ html[data-theme="night"] .av{background:linear-gradient(150deg,#1d3556,#152a45);
 [data-theme="galaxy"] .hero::after{border-color:rgba(231,200,135,.32)}
 [data-theme="galaxy"] .sky::after{top:4px;left:-42px;width:88px;height:88px;opacity:.5}
 @media (max-width:430px){.bar>.theme-btn{padding:7px 9px;font-size:11px;gap:4px}}
+
+/* ---- v9l: a long client name wins the topbar; the theme button keeps its icon ---- */
+.bar.compact .theme-btn span{display:none}
+.bar.compact .theme-btn{padding:7px 9px}
