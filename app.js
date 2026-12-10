@@ -57,8 +57,8 @@
   function initial(name) { var n = String(name || 'ن').trim(); return n.charAt(0); }
 
   /* ---------- theme ---------- */
-  var THEMES = ['blue', 'rose', 'night'];
-  var THEME_NAME = { blue: 'نوفا', rose: 'ورد', night: 'ليل' };
+  var THEMES = ['blue', 'rose', 'night', 'galaxy'];
+  var THEME_NAME = { blue: 'نوفا', rose: 'ورد', night: 'ليل', galaxy: 'جالاكسي' };
   function readTheme() {
     try { var t = localStorage.getItem('nova.theme.v1'); return THEMES.indexOf(t) >= 0 ? t : 'blue'; } catch (e) { return 'blue'; }
   }
@@ -67,7 +67,7 @@
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('nova.theme.v1', t); } catch (e) {}
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'night' ? '#0b1220' : t === 'rose' ? '#fbeef1' : '#eaf3fb');
+    if (m) m.setAttribute('content', t === 'night' ? '#0b1220' : t === 'galaxy' ? '#0a0e22' : t === 'rose' ? '#fbeef1' : '#eaf3fb');
   }
   function cycleTheme() {
     var i = THEMES.indexOf(S.theme);
@@ -75,7 +75,9 @@
     render();
   }
   function themeBtn() {
-    var ic = S.theme === 'night'
+    var ic = S.theme === 'galaxy'
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-24 12 12)"/><g fill="currentColor"><circle cx="4.6" cy="6.2" r=".9"/><circle cx="19.4" cy="7.6" r=".7"/><circle cx="17.2" cy="18.4" r=".8"/></g></svg>'
+      : S.theme === 'night'
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>'
       : S.theme === 'rose'
         ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4" fill="currentColor"/><g fill="currentColor"><ellipse cx="12" cy="6.4" rx="2.6" ry="3.1"/><ellipse cx="12" cy="17.6" rx="2.6" ry="3.1"/><ellipse cx="6.4" cy="12" rx="3.1" ry="2.6"/><ellipse cx="17.6" cy="12" rx="3.1" ry="2.6"/></g></svg>'
@@ -542,6 +544,10 @@
     }
 
     out += '<a class="cta wa" href="' + wa('أهلاً د. أمنية، أنا ' + (p.name || '') + ' من تطبيق نوفا') + '">' + ICONS.wa + 'كلّمي د. أمنية على واتساب</a>' +
+      '<div class="card"><h3>حسابك</h3>' +
+      '<p class="muted">باسوردك في إيدك، وتقدري تبعتلي ملخص التزامك على واتساب في أي وقت.</p>' +
+      '<a class="cta sm ghost" href="' + wa(summaryText()) + '">' + ICONS.wa + 'ابعتي ملخص التزامك</a>' +
+      '<button class="cta sm ghost" style="margin-top:8px" data-act="go" data-val="pw">تغيير الباسورد</button></div>' +
       dotsRow() +
       installCard() +
       '<p class="foot">المحتوى ده إرشادي، والخطة النهائية بتتظبط على حالتك وتحاليلك مع د. أمنية.</p></div>';
@@ -642,11 +648,34 @@
     return out;
   }
 
+  function viewPw() {
+    return '<div class="page">' + backBtn('رجوع للنهاردة', 'go:home') +
+      '<div class="hero" style="padding:20px 18px 22px">' +
+        '<div class="brandline"><span class="ring">ن</span>' +
+          '<span class="wordmark"><b>NOVA WELLNESS</b><span>حسابك</span></span></div>' +
+        '<h1 style="font-size:25px">باسورد جديد</h1>' +
+        '<p>اكتبي باسوردك الحالي، وبعدها الجديد مرتين.</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<label class="field"><span class="lbl">الباسورد الحالي</span>' +
+          '<input id="opw" class="input" type="password" dir="ltr" autocomplete="current-password"></label>' +
+        '<label class="field"><span class="lbl">الباسورد الجديد</span>' +
+          '<input id="npw" class="input" type="password" dir="ltr" autocomplete="new-password">' +
+          '<span class="hint">٦ حروف على الأقل</span></label>' +
+        '<label class="field"><span class="lbl">تأكيد الباسورد الجديد</span>' +
+          '<input id="npw2" class="input" type="password" dir="ltr" autocomplete="new-password"></label>' +
+        (S.msg ? '<div class="okline">' + esc(S.msg) + '</div>' : '') +
+        (S.err ? '<div class="alert">' + esc(S.err) + '</div>' : '') +
+        '<button class="cta" data-act="pw"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'بنحفظ…' : 'احفظي الباسورد') + '</button>' +
+      '</div>' +
+      '<p class="foot">الباسورد بيتحفظ مشفّر ومحدش بيشوفه. لو نسيته، د. أمنية تعملك باسورد مؤقت.</p></div>';
+  }
+
   function viewExpired() {
     var p = S.plan || {};
     return '<div class="page">' +
       topbar(p.name || 'عميلة', 'Nova Wellness', '<button class="icon-btn" data-act="logout">خروج</button>') +
-      '<div class="hero" style="background:linear-gradient(155deg,#f3f8fd,#dbe9f5 60%,#c9dcec)">' +
+      '<div class="hero hero-off">' +
         '<div class="brandline"><span class="ring">ن</span>' +
           '<span class="wordmark"><b>NOVA WELLNESS</b><span>اشتراكك وقف</span></span></div>' +
         '<h1 style="font-size:26px">مدة متابعتك خلصت</h1>' +
@@ -755,6 +784,11 @@
         '<h1 style="font-size:26px">' + (rows.length ? rows.length + ' عميلة' : 'عميلاتك') + '</h1>' +
         '<p>' + (rows.length ? 'دوسي على أي عميلة تفتحي لها اللي انتي عايزاه.' : 'لسه محدش دخل. ابعتيليهم الكود.') + '</p>' +
       '</div>';
+
+    if (rows.length > 3) {
+      out += '<div class="qwrap"><input id="q" class="input" placeholder="دوري باسم عميلة" autocomplete="off">' +
+        '<span class="qcount" id="qcount"></span></div>';
+    }
 
     out += '<div class="card"><h3>كودك انتي</h3>' +
       '<p class="muted">ده الكود اللي بيدخلك لوحة الإدارة، ومش بيدخل أي عميلة.</p>' +
@@ -980,6 +1014,7 @@
     else if (v === 'plan') html = viewPlan();
     else if (v === 'past') html = viewPast();
     else if (v === 'day') html = viewDay();
+    else if (v === 'pw') html = viewPw();
     else if (v === 'alogin') html = viewAdminLogin();
     else if (v === 'alist') html = viewAdminList();
     else if (v === 'aclient') html = viewAdminClient();
@@ -1166,6 +1201,57 @@
     });
   }
 
+  function summaryText() {
+    var p = S.plan || {}, st = S.streak || {}, hist = S.hist || [];
+    var lines = ['أهلاً د. أمنية، دي متابعتي في نوفا' + (p.name ? ' — ' + p.name : '')];
+    if (st.total != null) lines.push('فراولة: ' + (st.total || 0) + ' · أيام ورا بعض: ' + (st.streak || 0));
+    var parts = [];
+    for (var i = 0; i < hist.length; i++) {
+      if (hist[i] && hist[i].pct != null) parts.push(fmt(hist[i].day) + ' ' + hist[i].pct + '%');
+    }
+    if (parts.length) lines.push('آخر أيام: ' + parts.slice(-7).join(' · '));
+    if (p.expires_at) lines.push('باقي ' + daysLeft(p.expires_at) + ' يوم في المتابعة');
+    return lines.join('\n');
+  }
+
+  function filterClients(v) {
+    v = String(v || '').trim();
+    var list = document.querySelectorAll('#app .client');
+    var shown = 0;
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i].querySelector('.client-t b');
+      var name = b ? b.textContent : '';
+      var hit = !v || name.indexOf(v) >= 0;
+      list[i].style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    }
+    var note = document.getElementById('qcount');
+    if (note) note.textContent = v ? (shown + ' من ' + list.length) : '';
+  }
+
+  function doChangePassword() {
+    var o = ($('opw') && $('opw').value || '');
+    var n = ($('npw') && $('npw').value || '');
+    var n2 = ($('npw2') && $('npw2').value || '');
+    S.err = ''; S.msg = '';
+    if (!o || !n) { S.err = 'اكتبي الباسورد الحالي والجديد.'; render(); return; }
+    if (n.length < 6) { S.err = 'الباسورد الجديد لازم ٦ حروف على الأقل.'; render(); return; }
+    if (n !== n2) { S.err = 'الجديد مش زي التأكيد.'; render(); return; }
+    if (n === o) { S.err = 'الجديد لازم يختلف عن القديم.'; render(); return; }
+    var email = (S.session && S.session.email) || '';
+    if (!email) { S.err = 'الجلسة خلصت. اقفلي وادخلي تاني.'; render(); return; }
+    setBusy(true);
+    signIn(email, o).then(function (s) {
+      S.session = s; saveClient(s);
+      return api('/auth/v1/user', { method: 'PUT', body: { password: n }, token: s.token });
+    }).then(function () {
+      S.busy = false; S.err = ''; S.msg = 'الباسورد اتغير. استخدمي الجديد من المرة الجاية.';
+      render();
+    }).catch(function (e) {
+      S.busy = false; S.err = arabicError(e.message); render();
+    });
+  }
+
   function bind() {
     $('app').addEventListener('click', function (ev) {
       var t = ev.target.closest ? ev.target.closest('[data-act]') : null;
@@ -1200,6 +1286,7 @@
       }
       if (act === 'sec') { S.sec = val; S.tab = (val === 'sport' ? 2 : val === 'gain' ? 3 : 4); S.view = 'section'; S.err = ''; render(); return; }
       if (act === 'theme') { cycleTheme(); return; }
+      if (act === 'pw') { doChangePassword(); return; }
       if (act === 'tick') { toggleTick(Number(val)); return; }
       if (act === 'close') { closeDay(); return; }
       if (act === 'weight') { setWeight(); return; }
@@ -1294,6 +1381,11 @@
         }).catch(function (e) { S.err = arabicError(e.message); render(); });
         return;
       }
+    });
+
+    $('app').addEventListener('input', function (ev) {
+      var t = ev.target;
+      if (t && t.id === 'q') filterClients(t.value);
     });
 
     /* keep typed values across re-renders */
