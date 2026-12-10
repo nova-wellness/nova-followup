@@ -1083,3 +1083,9 @@ html[data-theme="night"] .av{background:linear-gradient(150deg,#1d3556,#152a45);
 /* ---- v9l: a long client name wins the topbar; the theme button keeps its icon ---- */
 .bar.compact .theme-btn span{display:none}
 .bar.compact .theme-btn{padding:7px 9px}
+
+/* ---- v9m: no stars over the header — the starfield fades out under the top bar ---- */
+[data-theme="galaxy"] .sky::before{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.12) 62px,#000 132px);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.12) 62px,#000 132px);
+}
